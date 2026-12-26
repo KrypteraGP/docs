@@ -1,0 +1,49 @@
+# Kryptera GP Cloud & Ethalys
+
+[Kryptera GP Cloud](https://krypteragp.com) provides a 3-layer deterministic Post-Quantum security gate (`ML-DSA-65` + `Ed25519`) and anti-loop BLAKE3 radar (<2ms) for AI agents. [Ethalys](https://ethalys.com) enforces deterministic, idempotent authorization rules with offline-verifiable receipts before an AI agent executes payments or outbound sends (`EU AI Act`, `SOC 2`, `ISO 42001`).
+
+## Installation
+
+```bash
+pip install langchain-kryptera-ethalys
+```
+
+## Setup
+
+Get free Sandbox (`POST https://krypteragp.com`) and Shadow Mode (`POST https://ethalys.com`) keys:
+
+```bash
+export KRYPTERA_API_KEY="kp_..."
+export ETHALYS_KEY="ek_..."
+```
+
+## Usage
+
+### Fail-Closed Callback Guardrail (LangChain & LangGraph)
+
+```python
+import os
+from langchain_kryptera_ethalys import KrypteraGuardCallback
+
+guard_callback = KrypteraGuardCallback(
+    api_key=os.environ["KRYPTERA_API_KEY"],
+    session_id="langgraph-prod-01",
+    fail_closed=True,
+)
+```
+
+### Verifiable Payment & Outbound Action Tool
+
+```python
+import os
+from langchain_kryptera_ethalys import KrypteraPulseTool, EthalysPermissionTool
+
+pulse_tool = KrypteraPulseTool(api_key=os.environ["KRYPTERA_API_KEY"])
+permission_tool = EthalysPermissionTool(api_key=os.environ["ETHALYS_KEY"])
+```
+
+## Resources
+
+- PyPI Package: `langchain-kryptera-ethalys`
+- GitHub Repository: `https://github.com/KrypteraGP/langchain-kryptera-ethalys`
+-
